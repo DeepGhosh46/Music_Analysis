@@ -91,7 +91,9 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ----------------- DATA LOADING -----------------
-DATA_PATH = "d:/antigravity/Atlantic_Spain.xlsx"
+# Resolve path relative to the script directory for portability (local and cloud)
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+DATA_PATH = os.path.join(SCRIPT_DIR, "Atlantic_Spain.xlsx")
 
 @st.cache_data
 def get_cached_data():
