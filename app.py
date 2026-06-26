@@ -95,7 +95,7 @@ st.markdown("""
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_PATH = os.path.join(SCRIPT_DIR, "Atlantic_Spain.xlsx")
 
-@st.cache_data
+@st.cache_data(show_spinner=False)
 def get_cached_data():
     if not os.path.exists(DATA_PATH):
         st.error(f"Excel file not found at {DATA_PATH}. Please ensure it is present in the workspace.")
